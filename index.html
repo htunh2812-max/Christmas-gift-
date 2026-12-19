@@ -1,0 +1,517 @@
+```html
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, Bestie! 🎄✨</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Mountains of Christmas, Inter, Noto Sans Myanmar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mountains+of+Christmas:wght@700&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        festive: ['"Mountains of Christmas"', 'cursive'],
+                        sans: ['"Inter"', '"Noto Sans Myanmar"', 'sans-serif'],
+                    },
+                    colors: {
+                        winter: {
+                            night: '#060b19',
+                            deep: '#0d1730',
+                            gold: '#fbbf24',
+                            warm: '#f59e0b',
+                            berry: '#e11d48',
+                            pine: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Winter Night Theme */
+        body {
+            background: radial-gradient(ellipse at bottom, #101e3d 0%, #060b19 65%, #03050c 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Fullscreen Canvas for Snow, Stars & Fireworks */
+        #magic-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(13, 23, 48, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.6), 0 0 25px -5px rgba(251, 191, 36, 0.12);
+        }
+
+        /* Golden Glowing Text */
+        .text-gold-glow {
+            text-shadow: 0 0 18px rgba(251, 191, 36, 0.65), 0 0 36px rgba(245, 158, 11, 0.35);
+        }
+
+        /* 3D Interactive Gift Box */
+        .gift-scene {
+            perspective: 900px;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 190px;
+            height: 170px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            transform-style: preserve-3d;
+            animation: gentleBounce 3s ease-in-out infinite;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.06) rotate(-1deg);
+        }
+
+        .gift-box.shaking {
+            animation: giftShake 0.65s ease-in-out both;
+        }
+
+        .gift-body {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 170px;
+            height: 125px;
+            background: linear-gradient(145deg, #e11d48, #9f1239);
+            border-radius: 10px 10px 14px 14px;
+            box-shadow: 0 18px 45px rgba(225, 29, 72, 0.45), inset 0 -10px 20px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        /* Vertical Golden Ribbon on Body */
+        .gift-body::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #fde68a, #d97706);
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 18px;
+            left: 0;
+            width: 190px;
+            height: 44px;
+            background: linear-gradient(145deg, #f43f5e, #be123c);
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            z-index: 5;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+            transform-origin: left bottom;
+        }
+
+        .gift-lid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #fde68a, #d97706);
+        }
+
+        /* Bow Loops on Top */
+        .gift-bow {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 36px;
+            z-index: 6;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        .bow-loop {
+            position: absolute;
+            top: 0;
+            width: 44px;
+            height: 32px;
+            border: 8px solid #fbbf24;
+            border-radius: 50% 50% 0 50%;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+        }
+
+        .bow-loop.left {
+            left: 2px;
+            transform: rotate(-28deg);
+        }
+
+        .bow-loop.right {
+            right: 2px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(28deg);
+        }
+
+        .gift-box.opened .gift-lid,
+        .gift-box.opened .gift-bow {
+            transform: translateY(-90px) translateX(-40px) rotate(-35deg);
+            opacity: 0;
+        }
+
+        .gift-aura {
+            position: absolute;
+            inset: -25px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, rgba(225, 29, 72, 0.15) 45%, transparent 72%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulseGlow 2.8s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0deg) scale(1.05); }
+            20% { transform: rotate(-10deg) scale(1.08); }
+            40% { transform: rotate(10deg) scale(1.1); }
+            60% { transform: rotate(-8deg) scale(1.12); }
+            80% { transform: rotate(8deg) scale(1.14); }
+        }
+
+        /* Reveal Stage Transitions */
+        .fade-in-up {
+            animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Blinking Cursor for Typing Effect */
+        .typing-cursor::after {
+            content: '|';
+            color: #fbbf24;
+            animation: blink 0.9s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Interactive Tree Ornaments */
+        .ornament {
+            cursor: pointer;
+            transition: transform 0.25s ease, filter 0.3s ease;
+            transform-origin: center;
+        }
+
+        .ornament:hover {
+            transform: scale(1.25);
+        }
+
+        .ornament.lit {
+            filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor);
+        }
+
+        .star-topper.lit {
+            filter: drop-shadow(0 0 12px #fbbf24) drop-shadow(0 0 26px #fde68a);
+        }
+
+        /* Glass Bulb & Halo Styling for Upgraded Christmas Tree */
+        .bulb-group {
+            cursor: pointer;
+            transform-origin: center;
+            transition: transform 0.22s ease;
+        }
+        .bulb-group:hover {
+            transform: scale(1.18);
+        }
+        .bulb-halo {
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .bulb-group.lit .bulb-halo {
+            opacity: 0.85;
+        }
+        .bulb-group.lit .bulb-glass {
+            filter: drop-shadow(0 0 7px var(--bulb-color, #fbbf24));
+        }
+        .bulb-group.chase-dim {
+            opacity: 0.32;
+        }
+        .star-topper.lit {
+            filter: drop-shadow(0 0 14px #fde047) drop-shadow(0 0 30px #fbbf24);
+        }
+
+        /* Subtle Screen Flash Overlay for Fireworks (keeps cards legible) */
+        #sky-flash {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            background: radial-gradient(circle at 50% 28%, rgba(254, 240, 138, 0.22), rgba(244, 63, 94, 0.08) 45%, transparent 72%);
+            transition: opacity 0.14s ease-out;
+        }
+
+        /* Scratch-Off Coupon Canvas */
+        .scratch-wrap {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            background: linear-gradient(135deg, rgba(159, 18, 57, 0.45), rgba(16, 30, 61, 0.85));
+        }
+        #scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: grab;
+        }
+        #scratch-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Floating Wish Lanterns Layer */
+        #lantern-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+        .wish-lantern {
+            position: absolute;
+            bottom: -90px;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.75));
+            animation: lanternAscend var(--rise-time, 11s) ease-in forwards;
+        }
+        .wish-lantern-body {
+            width: 54px;
+            height: 66px;
+            border-radius: 16px 16px 10px 10px;
+            background: radial-gradient(circle at 50% 65%, #fffbeb 0%, #fbbf24 45%, #ea580c 100%);
+            border: 1px solid rgba(254, 243, 199, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            text-align: center;
+        }
+        .wish-lantern-note {
+            font-size: 9px;
+            line-height: 1.1;
+            font-weight: 700;
+            color: #451a03;
+            max-height: 46px;
+            overflow: hidden;
+            word-break: break-word;
+        }
+        .wish-lantern-flame {
+            width: 10px;
+            height: 10px;
+            margin-top: -3px;
+            border-radius: 9999px;
+            background: #fef08a;
+            box-shadow: 0 0 14px #f97316;
+        }
+        @keyframes lanternAscend {
+            0% {
+                bottom: -90px;
+                opacity: 0;
+                transform: translateX(-50%) translateX(0px) scale(0.88);
+            }
+            12% {
+                opacity: 0.96;
+            }
+            50% {
+                transform: translateX(-50%) translateX(var(--drift, 28px)) scale(1);
+            }
+            100% {
+                bottom: 112vh;
+                opacity: 0;
+                transform: translateX(-50%) translateX(calc(var(--drift, 28px) * -0.5)) scale(0.72);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-400/30 selection:text-amber-100">
+
+    <!-- Background Snow, Stars, Fireworks & Sparklers Canvas -->
+    <canvas id="magic-canvas"></canvas>
+    <div id="sky-flash"></div>
+    <div id="lantern-layer"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+
+        <!-- STAGE 1: Interactive Gift Box Intro -->
+        <section id="gift-stage" class="flex flex-col items-center justify-center text-center space-y-8 transition-all duration-700">
+            <div class="space-y-3">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm text-amber-200 tracking-wide">
+                    <i class="fa-solid fa-snowflake text-sky-300 animate-spin" style="animation-duration: 8s;"></i>
+                    <span>Special Christmas Surprise</span>
+                </span>
+                <h1 class="font-festive text-4xl sm:text-6xl text-amber-300 text-gold-glow tracking-wide">
+                    A Gift For My Bestie
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                    သူငယ်ချင်းအတွက် အထူးပြင်ဆင်ထားတဲ့ ခရစ္စမတ် လက်ဆောင်ဘူးလေးပါ။<br>
+                    ဖွင့်ကြည့်ဖို့ လက်ဆောင်ဘူးလေးကို နှိပ်လိုက်ပါ! 🎁
+                </p>
+            </div>
+
+            <!-- 3D Glowing Gift Box -->
+            <div class="gift-scene py-6">
+                <div id="gift-box" class="gift-box" role="button" tabindex="0" aria-label="Open Christmas Gift Box">
+                    <div class="gift-aura"></div>
+                    <div class="gift-bow">
+                        <div class="bow-loop left"></div>
+                        <div class="bow-loop right"></div>
+                    </div>
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                </div>
+            </div>
+
+            <button id="open-gift-btn" class="px-7 py-3 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white font-semibold text-sm sm:text-base shadow-lg shadow-amber-600/30 transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+                <i class="fa-solid fa-gift"></i>
+                <span>လက်ဆောင်ဖွင့်မယ် (Tap to Open)</span>
+            </button>
+        </section>
+
+        <!-- STAGE 2: Surprise Reveal Content -->
+        <section id="surprise-stage" class="hidden w-full max-w-4xl space-y-6 sm:space-y-8">
+
+            <!-- Header -->
+            <header class="text-center space-y-2 fade-in-up">
+                <p class="text-amber-300/90 text-xs sm:text-sm uppercase tracking-[0.25em] font-medium">
+                    Season's Greetings • 2026 - 2027
+                </p>
+                <h1 class="font-festive text-5xl sm:text-6xl md:text-7xl text-amber-300 text-gold-glow">
+                    Merry Christmas, Bestie!
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    ပျော်ရွှင်ဖွယ် ခရစ္စမတ်နေ့လေး ဖြစ်ပါစေ သူငယ်ချင်း! 🎄✨
+                </p>
+            </header>
+
+            <!-- Grid Layout for Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+
+                <!-- 1. Burmese Friendship Wish Card (Typing Animation) -->
+                <div class="md:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between fade-in-up">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-rose-300">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-semibold text-white">ခရစ္စမတ် ဆုမွန်ကောင်း</h2>
+                                <p class="text-xs text-amber-200/80">Heartfelt Note for You</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-2xl bg-winter-night/60 border border-amber-400/15 min-h-[150px] flex items-start">
+                            <p id="wish-text" class="text-slate-200 text-sm sm:text-base leading-relaxed typing-cursor"></p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs text-slate-400">
+                            <i class="fa-solid fa-sparkles text-amber-400 mr-1"></i>
+                            Made with friendship & magic
+                        </span>
+                        <button id="retype-btn" class="text-xs text-amber-300 hover:text-amber-200 transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            စာပြန်ဖတ်မယ်
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Interactive "Light up the Christmas Tree" Mini-Game -->
+                <div class="md:col-span-5 glass-card rounded-3xl p-6 flex flex-col items-center text-center fade-in-up">
+                    <div class="mb-2">
+                        <h2 class="text-lg font-semibold text-white">သစ်ပင်လေး မီးထွန်းမယ်</h2>
+                        <p class="text-xs text-slate-300 mt-0.5">ဖန်မီးလုံးလေးတွေကို နှိပ်ပြီး Pattern ပြောင်းကြည့်ပါ 🔔</p>
+                    </div>
+
+                    <!-- Inline SVG Glowing Christmas Tree with Glass Bulbs & Halos -->
+                    <div class="relative w-full max-w-[240px] my-1">
+                        <svg viewBox="0 0 220 260" class="w-full h-auto overflow-visible" aria-label="Interactive Christmas Tree">
+                            <!-- Tree Trunk -->
+                            <rect x="96" y="218" width="28" height="32" rx="4" fill="#5c3a21" />
+
+                            <!-- Tree Layers (Emerald Pine Gradients) -->
+                            <defs>
+                                <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#10b981" />
+                                    <stop offset="100%" stop-color="#064e3b" />
+                                </linearGradient>
+                                <radialGradient id="bulbShine" cx="35%" cy="30%" r="65%">
+                                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                                    <stop offset="45%" stop-color="#ffffff" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="#000000" stop-opacity="0.25" />
+                                </radialGradient>
+                            </defs>
+                            <polygon points="110,95 30,220 190,220" fill="url(#pineGrad)" />
+                            <polygon points="110,60 45,165 175,165" fill="url(#pineGrad)" />
+                            <polygon points="110,30 62,112 158,112" fill="url(#pineGrad)" />
+
+                            <!-- Garland Curves -->
+                            <path d="M68,108 Q110,126 152,108" fill="none" stroke="rgba(251,191,36,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M52,160 Q110,185 168,160" fill="none" stroke="rgba(251,191,36,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M36,212 Q110,234 184,212" fill="none" stroke="rgba(251,191,36,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+
+                            <!-- Star Topper -->
+                            <g id="tree-star" class="bulb-group star-topper" data-color="#fde047" data-no
